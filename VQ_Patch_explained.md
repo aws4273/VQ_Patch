@@ -31,7 +31,9 @@ VQ_Patch hosts **four independent programs**:
 | **Cruise shift-resume** | Brings cruise control back by itself after a clutch gear change. |
 
 All four ship **switched on**, and each has its own on/off switch at the top of its category
-in the definition. A program runs only if its switch reads exactly 1.
+in the definition. A program runs only if its switch reads exactly 1. (Rev-match is switched on
+too, but it also ships **disarmed** — see [Rev-match](#rev-match) below — so it stays idle until
+you arm it.)
 
 ---
 

@@ -16,6 +16,33 @@ the build pipeline that produces them is not included.
 > vehicle or make it unsafe, and may be illegal on public roads. Keep a verified backup
 > and use entirely at your own risk — see [LICENSE](LICENSE).
 
+> **New to this?** Three repos work together for the Nissan VQ40DE V6 ECU — use them in order:
+> 1. **[VQ_Flasher](https://github.com/aws4273/VQ_Flasher)** — connect to the ECU and **back up your stock tune**. *Start here.*
+> 2. **[VQ_Definitions](https://github.com/aws4273/VQ_Definitions)** — open that backup in TunerPro to view and edit the tune.
+> 3. **VQ_Patch** (you are here) — add extra features to your image, then write it back with VQ_Flasher.
+>
+> You always work on **your own** backup, read from **your own** ECU, first. VQ_Flasher's README
+> has a short [glossary](https://github.com/aws4273/VQ_Flasher#jargon-briefly) if the terms are new.
+
+## How you can help
+
+I can build definitions for you from a **full `.bin` read**. The best way to help is to send one
+from an ECU that doesn't have a definition yet. To get your ECU added:
+
+1. In **[VQ_Flasher](https://github.com/aws4273/VQ_Flasher)**, run **ECU Info** on the **ECU**
+   page, then do a **full 1 MB read** — it saves a backup `.bin` automatically.
+2. Click **Save…** under the Output panel to save that session's log to a file.
+3. **Zip both files** — the backup `.bin` and the saved log — and email them to
+   **aws427301@gmail.com**.
+
+Only send a read of **your own** vehicle, and don't post it publicly — a stock `.bin` contains
+your **VIN**, which is why it goes by email rather than an Issue.
+
+For questions or problems, open an [Issue](../../issues) and include your **Cal ID** — but please
+don't attach `.bin` files there.
+
+No warranty and no guaranteed response — this is a hobby project shared as is.
+
 ## What it adds
 
 Each patch hosts up to four independent programs. Each can be enabled or disabled, and all
@@ -43,21 +70,6 @@ For a plain-language guide to how each program works, see
 
 More calibrations will be added here as they are built and proven.
 
-## What's in this repo
-
-```
-VQ_Patch/
-  Definitions/
-    <CalID>_VQ_Patch.xdf       TunerPro definition (settings) for each supported ECU
-  Patches/
-    <CalID>_v<version>.vqpatch the patch for each supported ECU / version
-  README.md
-  LICENSE
-```
-
-ECU `.bin` images are **not** included (they are Nissan-derived firmware) and are kept out
-by `.gitignore`.
-
 ## How to apply it
 
 Use the patch and definition that match **your ECU's calibration**. You need your own ECU
@@ -68,7 +80,9 @@ backup and the companion tools (see [Related projects](#related-projects)).
    `.vqpatch` for your calibration (e.g. `Patches/19BE2A_v21.vqpatch`) as the patch. It
    writes a new file, `<name>_Patched.bin`, next to the base — your base is never changed.
 3. **(Optional) Adjust settings** by opening the patched `.bin` in TunerPro with the matching
-   definition (e.g. `Definitions/19BE2A_VQ_Patch.xdf`). Change values, save.
+   definition (e.g. `Definitions/19BE2A_VQ_Patch.xdf`). In TunerPro: **File → Open Bin**, then
+   **XDF → Load Definition File**. Change values, save. Use **this repo's `_VQ_Patch.xdf`**, *not*
+   the stock definition from VQ_Definitions — they are different files for different jobs.
 4. **Write it** to the ECU with VQ_Flasher. VQ_Patch changes program code, so it must be
    written with **Write full**, not a calibration-only write.
 
