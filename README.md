@@ -71,7 +71,7 @@ For a plain-language guide to how each program works, see
 
 | Calibration | Patch | Definition | Programs |
 |---|---|---|---|
-| **19BE2A** (VQ40DE, manual) | `Patches/19BE2A_v21.vqpatch` (v21, CAL layout 9) | `Definitions/19BE2A_VQ_Patch.xdf` (XDF 4.7) | All four |
+| **19BE2A** (VQ40DE, manual) | `Patches/19BE2A_v21.vqpatch` (v21, CAL layout 9) | `Definitions/19BE2A_VQ_Patch.xdf` (XDF 4.7) | High idle, Rev-match, Cruise shift-resume, Coolant warning + rev limiter |
 
 More calibrations will be added here as they are built and proven.
 
