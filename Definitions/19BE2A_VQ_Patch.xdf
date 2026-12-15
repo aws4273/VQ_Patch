@@ -1,0 +1,1651 @@
+<!-- Generated 2026-12-13 by mkxdf_vq.py from build_vqpatch.PARAMS -->
+<XDFFORMAT version="1.80">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <fileversion>4.7</fileversion>
+    <deftitle>19BE2A VQ_Patch (SH7058) - custom features</deftitle>
+    <description>VQ_Patch v21 settings (CAL layout 9) for 19BE2A. Real units; times in ms. Check words are fixed by the flasher when it writes the .bin. See the VQ_Patch README for a description of the settings.</description>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="8" sigdigits="0" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x100000" regioncolor="0x0" regionflags="0x0" name="Binary File" desc="1 MB ROM image" />
+    <CATEGORY index="0x0" name="Axis" />
+    <CATEGORY index="0x1" name="Checksums (fixed by the flasher)" />
+    <CATEGORY index="0x2" name="Coolant warning + rev limiter" />
+    <CATEGORY index="0x3" name="Cruise shift-resume" />
+    <CATEGORY index="0x4" name="High idle" />
+    <CATEGORY index="0x5" name="Nerd Settings" />
+    <CATEGORY index="0x6" name="Rev-match" />
+    <CATEGORY index="0x7" name="Shared settings" />
+    <CATEGORY index="0x8" name="Status" />
+  </XDFHEADER>
+  <XDFCONSTANT uniqueid="0x2002">
+    <title>Application-code checksum (APP Sum16)</title>
+    <description>Not updated by TunerPro: the flasher recomputes all six check words when it writes a writable .bin. Read-only - do not edit by hand.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0x20000" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <outputtype>3</outputtype>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2001">
+    <title>Calibration checksum (CAL Sum16)</title>
+    <description>Not updated by TunerPro: the flasher recomputes all six check words when it writes a writable .bin. Read-only - do not edit by hand.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0x8200" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <outputtype>3</outputtype>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2004">
+    <title>Integrity signature SUM</title>
+    <description>Not updated by TunerPro: the flasher recomputes all six check words when it writes a writable .bin. Read-only - do not edit by hand.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0x97B4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <outputtype>3</outputtype>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2003">
+    <title>Integrity signature XOR</title>
+    <description>Not updated by TunerPro: the flasher recomputes all six check words when it writes a writable .bin. Read-only - do not edit by hand.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0x97AC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <outputtype>3</outputtype>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4022" flags="0x3C">
+    <title>[VQ] Coolant warning blink OFF time</title>
+    <description>Lamp-off part of the continuous coolant warning blink. Shipped: 502 ms.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D32" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4021" flags="0x3C">
+    <title>[VQ] Coolant warning blink ON time</title>
+    <description>Lamp-on part of the continuous coolant warning blink. Shipped: 502 ms.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D30" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401B" flags="0x3C">
+    <title>[VQ] Coolant warning blink temperature</title>
+    <description>The check-engine lamp blinks continuously while the coolant is at or above this temperature, and stops as soon as it is below it. The blink alone limits nothing; the rev limiter has its own on and off temperatures. Shipped: 108 degC.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D28" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>degC</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>60.000000</rangelow>
+    <rangehigh>150.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X-50">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3111" flags="0x3C">
+    <title>[VQ] Enable Coolant warning + rev limiter</title>
+    <description>Master switch. 1 = this program runs, anything else = it is skipped completely (the ECU behaves as stock for this feature). Blinks the check-engine lamp while coolant is at or over the blink temperature, and (if its own limiter switch is on) limits revs from the limiter ON temperature until coolant is back below the limiter OFF temperature. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D0B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401F" flags="0x3C">
+    <title>[VQ] Over-temperature rev limit</title>
+    <description>Engine speed ceiling while the over-temperature rev limiter is on; it applies as soon as the limiter switches on. The editor's minimum is a fixed floor in the code. How gradually torque is taken away near the ceiling is set by the roll-off. Shipped: 2200 rpm.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D2C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>1500.000000</rangelow>
+    <rangehigh>7000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401E" flags="0x3C">
+    <title>[VQ] Over-temperature rev limiter enable</title>
+    <description>1 = limit engine speed between the limiter ON and OFF temperatures; 0 = blink only. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D2B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401D" flags="0x3C">
+    <title>[VQ] Over-temperature rev limiter OFF temperature</title>
+    <description>Once on, the over-temperature rev limiter stays on until the coolant is below this. Keep it at or below the ON temperature. Shipped: 110 degC.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D2A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>degC</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>60.000000</rangelow>
+    <rangehigh>150.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X-50">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401C" flags="0x3C">
+    <title>[VQ] Over-temperature rev limiter ON temperature</title>
+    <description>At or above this coolant temperature the over-temperature rev limiter switches on (if enabled), and stays on until the coolant falls below the limiter OFF temperature. Shipped: 112 degC.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D29" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>degC</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>60.000000</rangelow>
+    <rangehigh>150.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X-50">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4020" flags="0x3C">
+    <title>[VQ] Over-temperature rev-limit roll-off</title>
+    <description>How sharply torque is taken away as engine speed approaches the over-temperature rev limit: the torque ceiling falls in proportion to how close the engine is to the limit, and above the limit it drops below zero, which closes the throttle. Higher = a harder, later cut; lower = a softer, earlier one. Shipped: 0.2000 Nm per rpm.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0x13D2E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>8.191875</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.000125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4054" flags="0x3C">
+    <title>[VQ] Cruise shift-resume longest shift</title>
+    <description>Cruise is brought back only if the shift is finished (clutch out, in gear) within this time of the clutch cancelling it; it resumes the moment the clutch switch confirms the pedal is out. A longer shift leaves cruise off, with the set speed kept, so RES brings it back as usual. Shipped: 4004 ms.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <EMBEDDEDDATA mmedaddress="0x13DB6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>500.000000</rangelow>
+    <rangehigh>10000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3114" flags="0x3C">
+    <title>[VQ] Enable Cruise shift-resume</title>
+    <description>Master switch. 1 = this program runs, anything else = it is skipped completely (the ECU behaves as stock for this feature). Cruise comes back on by itself after a clutch shift, up or down: if cruise was holding a speed when the clutch went down, the lever went through neutral, no brake or cruise button was touched, and the clutch is back up in gear within the longest-shift time, the ECU presses RES for you and cruise returns to its set speed. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <EMBEDDEDDATA mmedaddress="0x13D0E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4010" flags="0x3C">
+    <title>[VQ] High-idle feedforward torque</title>
+    <description>Starting estimate of the torque needed to hold the target; the gain terms add to it. Shipped: 10.0 Nm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D4A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-3276.800000</rangelow>
+    <rangehigh>3276.700000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400D" flags="0x3C">
+    <title>[VQ] High-idle integral error limit</title>
+    <description>The integral part sees the engine-speed error only up to this much, either side, so a large error during a step or a blip cannot wind it up; it then builds at a fixed rate until the revs are this close. Zero = no limit. Shipped: 50 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D44" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400B" flags="0x3C">
+    <title>[VQ] High-idle integral limit</title>
+    <description>Most torque the integral part may add or take away, so it cannot wind up. Shipped: 60.0 Nm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D40" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>6553.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400A" flags="0x3C">
+    <title>[VQ] High-idle Kd (derivative)</title>
+    <description>Derivative gain: torque against how fast the engine speed is changing (measured on the engine, so a moving target does not kick it). Catches a sudden load before the speed has dropped far. Smoothed by the rpm-rate filter. Zero = off. Shipped: 0.01024 Nm per (rpm/s).</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D3E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per (rpm/s)</units>
+    <decimalpl>5</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.342157</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00002048">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4009" flags="0x3C">
+    <title>[VQ] High-idle Ki (integral)</title>
+    <description>Integral gain: builds torque for as long as the engine speed stays off the target, which removes a steady error such as a constant load. Higher settles sooner; too high overshoots slowly. Bounded by the integral limit and the integral error limit. Shipped: 0.0458 Nm per rpm-second.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D3C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm-second</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>49.999237</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00076294">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4008" flags="0x3C">
+    <title>[VQ] High-idle Kp (proportional)</title>
+    <description>Proportional gain: torque added in proportion to how far the engine speed is from the target. Higher responds faster; too high hunts. Shipped: 0.0600 Nm per rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D3A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>8.191875</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.000125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4013" flags="0x3C">
+    <title>[VQ] High-idle pedal-pressed spark margin</title>
+    <description>Used only with the spark trim off (with it on, High-Idle always keeps pedal-pressed spark). While High-Idle is on or exiting and the revs are no further than this above its target, the stock spark calculation sees the pedal as pressed: normal timing instead of the closed-pedal spark, for a much quicker engine response. Above the margin it returns to closed-pedal spark so the revs can come down. Keep it wider than the normal hold swing. Zero = never. Shipped: 150.0 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D38" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>500.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*12.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400C" flags="0x3C">
+    <title>[VQ] High-idle rpm-rate filter</title>
+    <description>Smoothing of the engine-speed rate used by the derivative gain. Lower = smoother but slower to react; the highest value means no smoothing. Only matters when the derivative gain is above zero. Shipped: 25.0 % per tick.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D42" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>% per tick</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.400000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.390625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400E" flags="0x3C">
+    <title>[VQ] High-idle torque MAX (hard clamp)</title>
+    <description>Most engine torque this program may ever ask for: the safety limit on how far it can open the throttle. Shipped: 120.0 Nm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D46" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-3276.800000</rangelow>
+    <rangehigh>3276.700000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x400F" flags="0x3C">
+    <title>[VQ] High-idle torque MIN</title>
+    <description>Least torque it may ask for; a value below zero lets it close the throttle fully. Whatever is set here, a request is never passed on lower than the stock ECU's own closed-throttle torque. Shipped: -20.0 Nm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D48" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-3276.800000</rangelow>
+    <rangehigh>3276.700000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3110" flags="0x3C">
+    <title>[VQ] Enable High idle</title>
+    <description>Master switch. 1 = this program runs, anything else = it is skipped completely (the ECU behaves as stock for this feature). Cruise-button high idle: RES switches it on and raises the target, SET lowers it, CANCEL / any pedal / moving off switches it off. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13D0A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4001" flags="0x3C">
+    <title>[VQ] High-idle entry rpm</title>
+    <description>Engine speed High-Idle holds when RES first switches it on. Shipped: 1000 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13CFA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>3187.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*12.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4011" flags="0x3C">
+    <title>[VQ] High-idle exit ramp rate</title>
+    <description>Brake, clutch or CANCEL end High-Idle softly, in two steps. First the target falls toward the stock idle target no faster than this rate (with the spark trim on, never far ahead of the revs) while the throttle follows a fixed plan, so the air idle needs is there on arrival. Then, at idle, the stock spark and idle control take over and the patch's extra torque fades out. The request only ever adds to the stock one. Zero = the target stays put and the exit time limit ends it. Shipped: 1500 rpm/s.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13D34" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm/s</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>20000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*1.1920929">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4012" flags="0x3C">
+    <title>[VQ] High-idle exit time limit</title>
+    <description>Longest the way down to idle may take in a soft exit; the fade after it may take as long again before the stock idle control has the engine alone. Both normally end sooner. The gas pedal and a stalling engine always end High-Idle at once, and so does road speed except during the fade. RES engages it again at any point. Shipped: 4004 ms.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13D36" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>20000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4002" flags="0x3C">
+    <title>[VQ] High-idle max rpm</title>
+    <description>Highest target RES presses can raise High-Idle to. Shipped: 1700 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13CFB" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>3187.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*12.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4003" flags="0x3C">
+    <title>[VQ] High-idle min rpm</title>
+    <description>Lowest target SET presses can lower High-Idle to. Shipped: 800 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13CFC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>3187.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*12.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4000" flags="0x3C">
+    <title>[VQ] High-idle speed limit</title>
+    <description>High-Idle can only be switched on, and only stays on, while road speed is below this. Shipped: 5.0 km/h.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13CF8" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km/h</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>6553.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4004" flags="0x3C">
+    <title>[VQ] High-idle step per press</title>
+    <description>How much each RES press raises, or each SET press lowers, the High-Idle target. Shipped: 100 rpm.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0x13CFD" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>3187.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*12.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x6002" flags="0x30">
+    <title>[VQ] Rev-match holding-torque rpm axis</title>
+    <description>Engine speeds at which the holding-torque table is defined; they must rise from left to right. Applies to: 0x13D98 - Rev-match holding torque vs engine speed. Shipped: 1000, 1500, 2000, 2500, 3000, 3500 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="1" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>6</indexcount><outputtype>4</outputtype><DALINK index="0" />
+      <LABEL index="0" value="1" />
+      <LABEL index="1" value="2" />
+      <LABEL index="2" value="3" />
+      <LABEL index="3" value="4" />
+      <LABEL index="4" value="5" />
+      <LABEL index="5" value="6" />
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" />
+      <LABEL index="0" value="rpm" />
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x13D8C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units><decimalpl>0</decimalpl><min>500</min><max>7000</max><outputtype>1</outputtype>
+      <MATH equation="X*3.125"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x4034" flags="0x3C">
+    <title>[VQ] Rev-match 4LO transfer-case ratio</title>
+    <description>Transfer-case low-range reduction. In 4LO Rev-match multiplies the road speed by it, so the high-range gear table still recognises the gear and sets the blip target; the minimum road speeds are not used there. Shipped: 2.625.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D7A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ratio</units>
+    <decimalpl>3</decimalpl>
+    <rangelow>1.000000</rangelow>
+    <rangehigh>4.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00024414">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402C" flags="0x3C">
+    <title>[VQ] Rev-match downshift blip uses pedal-pressed spark</title>
+    <description>With the pedal up the stock ECU uses a low fixed spark schedule instead of its normal maps. 1 = during a downshift blip the stock spark calculation sees the pedal as pressed, so the blip gets the advance your foot would get; fuel cut, idle and everything else still see the real pedal. 0 = the blip runs on the pedal-up spark (weaker). Upshifts never use it. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D78" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403F" flags="0x3C">
+    <title>[VQ] Rev-match downshift reference lead</title>
+    <description>The blip's feed-forward is read this far ahead of the climbing reference (the torque request leads the revs), and the inertia push stops once the reference is within this of the target, so the engine is not still being pushed when it arrives. Smaller = pushed longer: a faster rise on a big downshift, with more risk of overshoot. Shipped: 200 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DA6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1500.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403E" flags="0x3C">
+    <title>[VQ] Rev-match downshift reference ramp rate</title>
+    <description>A downshift blip does not aim straight at the new gear's engine speed: a reference climbs there at this rate and the match follows it (the feed-forward is read on it). Faster = the reference gets there sooner, but the engine itself limits how fast the revs can rise. Works with the reference lead and the engine inertia. Shipped: 2441 rpm/s.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DA4" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm/s</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>305.000000</rangelow>
+    <rangehigh>6000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*305.17578125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4040" flags="0x3C">
+    <title>[VQ] Rev-match engine inertia (blip push)</title>
+    <description>Extra torque the blip asks for while the reference is climbing, in proportion to the reference ramp rate (the torque it takes to speed the engine up at that rate). Too high = overshoot; too low = arrives late. Zero = no push. Shipped: 50.1 Nm per 1000 rpm/s.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DA8" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per 1000 rpm/s</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>200.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.32768">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4030" flags="0x3C">
+    <title>[VQ] Rev-match gas-stab look-back</title>
+    <description>A gas-stab downshift needs the gas at zero after the clutch goes down, then a stab within the gas-stab window. This also counts the gas as 'at zero' if it was at zero within this time before the clutch went down, so a stab that starts together with the clutch press is still read as a downshift. Keep it short: a longer look-back is more likely to read an upshift as a downshift. Zero = off. Shipped: 10.2 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D76" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402A" flags="0x3C">
+    <title>[VQ] Rev-match gear deadband time</title>
+    <description>How long the last recognised gear is remembered after the ratio of engine speed to road speed leaves the gear window, while driving with both pedals up. While a pedal is down the gear is not re-learned (it cannot change without the shifter passing through neutral). Zero = the ratio must be in the window on the last pass. Shipped: 1004 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D6A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>10000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4033" flags="0x3C">
+    <title>[VQ] Rev-match gear-recognition window</title>
+    <description>How close the ratio of engine speed to road speed must be to a value in the gear table for that gear to be recognised (driving with both pedals up), and for the revs to count as locked to a gear after a shift. Wide enough to cover the road-speed signal's lag; neighbouring gears are far enough apart that sensible windows never overlap. Shipped: 5.0 %.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D6C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.500000</rangelow>
+    <rangehigh>14.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4048" flags="0x3C">
+    <title>[VQ] Rev-match hold Kd (derivative)</title>
+    <description>Derivative of the hold phase. Kept low so road-speed signal noise does not swing the held torque. Shipped: 0.00614 Nm per (rpm/s).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DBE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per (rpm/s)</units>
+    <decimalpl>5</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.342157</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00002048">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4047" flags="0x3C">
+    <title>[VQ] Rev-match hold Ki (integral)</title>
+    <description>Integral of the hold phase. Its value is kept from one shift to the next, so it learns how far the holding-torque table is off (hot engine, A/C) and the next hold starts right. It learns only while the revs are within the Rev-match integral error limit of the target, not while they are still coming down onto it, and it pauses during the extra hard-braking wait of the gear-lock end. Shipped: 0.0458 Nm per rpm-second.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DBC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm-second</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>49.999237</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00076294">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4046" flags="0x3C">
+    <title>[VQ] Rev-match hold Kp (proportional)</title>
+    <description>Throttle gains of the hold phase of a shift, in both directions: an upshift once fuel is back, a downshift once the blip has brought the revs to the hand-over distance. Keep them low: the throttle answers late, so it only carries the average while the spark trim makes the quick correction. Shipped: 0.0600 Nm per rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13DBA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>8.191875</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.000125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403B" flags="0x3C">
+    <title>[VQ] Rev-match integral error limit</title>
+    <description>The integral part sees the engine-speed error only up to this much, either side, so a large error during a step or a blip cannot wind it up; it then builds at a fixed rate until the revs are this close. Zero = no limit. In a Rev-match shift hold the learned correction learns only while the revs are this close. Shipped: 50 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D86" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4039" flags="0x3C">
+    <title>[VQ] Rev-match integral limit</title>
+    <description>Most torque the integral part may add or take away, so it cannot wind up. Shipped: 10.0 Nm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D82" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>6553.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4038" flags="0x3C">
+    <title>[VQ] Rev-match Kd (derivative)</title>
+    <description>Derivative gain: torque against how fast the engine speed is changing (measured on the engine, so a moving target does not kick it). Catches a sudden load before the speed has dropped far. Smoothed by the rpm-rate filter. Zero = off. Shipped: 0.05120 Nm per (rpm/s).</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D80" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per (rpm/s)</units>
+    <decimalpl>5</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.342157</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00002048">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4037" flags="0x3C">
+    <title>[VQ] Rev-match Ki (integral)</title>
+    <description>Integral gain: builds torque for as long as the engine speed stays off the target, which removes a steady error such as a constant load. Higher settles sooner; too high overshoots slowly. Bounded by the integral limit and the integral error limit. Shipped: 0.0114 Nm per rpm-second.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D7E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm-second</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>49.999237</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00076294">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4036" flags="0x3C">
+    <title>[VQ] Rev-match Kp (proportional)</title>
+    <description>Proportional gain: torque added in proportion to how far the engine speed is from the target. Higher responds faster; too high hunts. Shipped: 0.3750 Nm per rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D7C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm per rpm</units>
+    <decimalpl>4</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>8.191875</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.000125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403A" flags="0x3C">
+    <title>[VQ] Rev-match rpm-rate filter</title>
+    <description>Smoothing of the engine-speed rate used by the derivative gain. Lower = smoother but slower to react; the highest value means no smoothing. Only matters when the derivative gain is above zero. Shipped: 25.0 % per tick.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D84" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>% per tick</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.400000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.390625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403C" flags="0x3C">
+    <title>[VQ] Rev-match torque MAX (hard clamp)</title>
+    <description>Most engine torque this program may ever ask for: the safety limit on how far it can open the throttle. Shipped: 200.0 Nm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D88" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-3276.800000</rangelow>
+    <rangehigh>3276.700000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x403D" flags="0x3C">
+    <title>[VQ] Rev-match torque MIN</title>
+    <description>Least torque it may ask for; a value below zero lets it close the throttle fully. Whatever is set here, a request is never passed on lower than the stock ECU's own closed-throttle torque. Shipped: -30.0 Nm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D8A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-3276.800000</rangelow>
+    <rangehigh>3276.700000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3112" flags="0x3C">
+    <title>[VQ] Enable Rev-match</title>
+    <description>Master switch. 1 = this program runs, anything else = it is skipped completely (the ECU behaves as stock for this feature). Throttle blip / rev hold on gear changes, in high and low range. The pedal always stays live: the engine gets the larger of the blip and your pedal. Even when enabled it does nothing until ARMED: hold CANCEL for the CANCEL hold time (2 flashes = armed, 1 = disarmed). Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D0C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>0/1</units>
+    <decimalpl>0</decimalpl>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4026" flags="0x3C">
+    <title>[VQ] Rev-match cancel after this long in neutral</title>
+    <description>If the shifter stays in neutral this long without a break, the shift is cancelled (coasting in neutral, or a shift that was not finished). Rev-match stays armed. Shipped: 1004 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D6E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>100.000000</rangelow>
+    <rangehigh>5000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4042" flags="0x3C">
+    <title>[VQ] Rev-match downshift forced fuel cut above target</title>
+    <description>During a downshift, while the revs are more than this above the match target (and above the fuel release, when fuel is no longer held), the stock overrun fuel cut acts at once instead of after its own delay, so an overshoot comes down quickly. Fuel returns the stock way: the pedal, the revs reaching the restore speed, or the match holding fuel again near its target. Zero = off (the stock cut keeps its delay). Shipped: 75 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DAC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402D" flags="0x3C">
+    <title>[VQ] Rev-match downshift fuel release above target</title>
+    <description>During a downshift blip the patch keeps the fuel on. While the revs are more than this above the match target it stops, so the stock overrun fuel cut can bring them down quickly; the fuel hold returns as soon as they are back inside it. Only inside a running downshift; stock and protective fuel cuts are untouched. Works with the forced fuel cut setting. Zero = fuel held throughout. Shipped: 50 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D70" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4051" flags="0x3C">
+    <title>[VQ] Rev-match downshift hand-over below target</title>
+    <description>On a downshift the throttle follows the blip (reference ramp, shared Rev-match gains) until the revs are this close under the target, then changes to the hold (holding torque, hold gains). The spark trim works on the target the whole time. Larger = the throttle backs off earlier: less overshoot, a softer arrival. Shipped: 50 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DC9" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>790.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4044" flags="0x3C">
+    <title>[VQ] Rev-match downshift into 1st</title>
+    <description>1 = a downshift out of 2nd gets a blip for 1st, like any other downshift (the highest match engine speed still applies). 0 = no blip for a shift out of 2nd into 1st; the shift is left to you. Upshifts out of 1st and every other downshift are not affected. 4LO has its own switch. Shipped: 0.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DB0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>on/off</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4045" flags="0x3C">
+    <title>[VQ] Rev-match downshift into 1st in 4LO</title>
+    <description>The same choice in 4LO (transfer case in low range): 1 = a downshift out of 2nd gets a blip for 1st, 0 = no blip for it. The high-range switch does not apply in 4LO. Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DB8" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>on/off</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402F" flags="0x3C">
+    <title>[VQ] Rev-match downshift look-ahead limit</title>
+    <description>Most the look-ahead may lower the downshift target (hard stops on the brakes). How far the look-ahead lowers the target also tells the gear-lock end when the braking is hard. Shipped: 250 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D74" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402E" flags="0x3C">
+    <title>[VQ] Rev-match downshift look-ahead time</title>
+    <description>While the vehicle is slowing, a downshift aims at the engine speed the road speed will give this far ahead (about the engine's response time), so the revs do not trail a falling target. The whole time applies only to a downshift made with the brake; one without the brake uses a fixed shorter time. Never used while speeding up. Capped by the look-ahead limit. Zero = off. Shipped: 256.0 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D72" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>500.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4025" flags="0x3C">
+    <title>[VQ] Rev-match downshift max hold time</title>
+    <description>Longest a downshift match is held before it gives up. Shipped: 1997 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D5C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4035" flags="0x3C">
+    <title>[VQ] Rev-match end when locked to a gear</title>
+    <description>After the shifter leaves neutral, the shift ends once the revs have sat in one gear's window (the gear-recognition window) this long: the clutch has engaged. A gear other than the target always counts; the target gear counts only with the brake pressed, because then the clutch cannot be seen (with the brake off, letting the clutch up ends it). When braking hard the target gear must sit there four times as long, and the hold's learned correction is paused for the extra time. Zero = off. Shipped: 256.0 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D79" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4049" flags="0x3C">
+    <title>[VQ] Rev-match fast-stab rise</title>
+    <description>A brake-free downshift without lifting to zero: inside the gas-stab window, the gas (throttle-angle request after the pedal curves) rising at least this much above its lowest point since the clutch went down, within the fast-stab time, counts as a stab. Higher = only a big blip counts; lower = a smaller one does, and so may a foot bounce. Zero = this path off. Shipped: 10.0 deg.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DB2" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>60.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.11004127">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404A" flags="0x3C">
+    <title>[VQ] Rev-match fast-stab time</title>
+    <description>The fast-stab rise must be reached within this time of the gas leaving its lowest point; together the two set how fast the pedal must move. Longer = a slower push counts, and rolling onto the gas with the clutch down may be read as a downshift; shorter = only a sharp stab counts. Shipped: 102 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DB4" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>20.000000</rangelow>
+    <rangehigh>1000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4041" flags="0x3C">
+    <title>[VQ] Rev-match gas-stab level</title>
+    <description>A brake-free downshift is read from the gas going from zero to at least this inside the gas-stab window (the ECU's throttle-angle request after the pedal curves). Higher = a stab must be firmer, fewer false downshifts from pedal bounce; lower = a light stab counts. A stab that does not start from zero uses the fast-stab settings instead. Shipped: 2.0 deg.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DAA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>1.000000</rangelow>
+    <rangehigh>30.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.11004127">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4023" flags="0x3C">
+    <title>[VQ] Rev-match gas-stab window (downshift without the brake)</title>
+    <description>Without the brake: a gas stab within this time of the clutch going down makes the shift a downshift to the gear below - either the gas going to zero and then up to the gas-stab level, or a fast stab from any pedal height (see the fast-stab rise and time). Otherwise it is an upshift to the gear above. Nothing happens until the shifter reaches neutral. Shipped: 205 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D58" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x6000" flags="0x30">
+    <title>[VQ] Rev-match gear table - engine rpm per km/h</title>
+    <description>Ratio of engine speed to road speed in each gear, high range, as the ECU reads them. Rev-match uses it to recognise the gear and to set the engine speed the next gear needs; the gear-recognition window and the 4LO ratio work from it. The values must be measured on this vehicle (steady driving in each gear, clutch fully up: engine speed divided by road speed); they cannot be calculated from published gear and axle ratios and tyre size. Re-measure after a tyre, axle-ratio or speed-sensor change. Shipped: 111.9, 65.1, 45.0, 33.1, 25.8, 19.8 rpm per km/h.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>1</indexcount>
+      <units></units>
+      <outputtype>4</outputtype>
+      <DALINK index="0" />
+      <LABEL index="0" value="rpm per km/h" />
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>6</indexcount>
+      <units>gear</units>
+      <outputtype>4</outputtype>
+      <DALINK index="0" />
+      <LABEL index="0" value="1st" />
+      <LABEL index="1" value="2nd" />
+      <LABEL index="2" value="3rd" />
+      <LABEL index="3" value="4th" />
+      <LABEL index="4" value="5th" />
+      <LABEL index="5" value="6th" />
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x13D4C" mmedelementsizebits="16" mmedrowcount="6" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm per km/h</units><decimalpl>1</decimalpl><min>5</min><max>250</max><outputtype>1</outputtype>
+      <MATH equation="X*0.1"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x4031" flags="0x3C">
+    <title>[VQ] Rev-match highest allowed match rpm</title>
+    <description>If the next gear would need more engine speed than this, no blip is made at all (over-rev protection). Shipped: 6000 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D66" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>204796.875000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x6001" flags="0x30">
+    <title>[VQ] Rev-match holding torque vs engine speed</title>
+    <description>Torque demand that holds the engine steady at each engine speed with the clutch down (warm, no A/C). The blip's feed-forward is this, read a little ahead of the climbing reference, plus the engine inertia push; an upshift uses the value at its target; with the spark trim on the hold adds the air reserve, and the hold's learned correction takes up a mismatch. Values below zero are normal. Too high = the blip overshoots; too low = it arrives late. Straight lines between points; the ends hold flat. Shipped: 9.0, 1.8, -1.2, -6.5, -8.8, 2.0 Nm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>1</indexcount>
+      <units></units>
+      <outputtype>4</outputtype>
+      <DALINK index="0" />
+      <LABEL index="0" value="Nm" />
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x13D8C" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+      <embedinfo type="1" />
+      <decimalpl>0</decimalpl>
+      <outputtype>1</outputtype>
+      <DALINK index="0" />
+      <MATH equation="X*3.125"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x13D98" mmedelementsizebits="16" mmedrowcount="6" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units><decimalpl>1</decimalpl><min>-100</min><max>100</max><outputtype>1</outputtype>
+      <MATH equation="X*0.1-100"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x4032" flags="0x3C">
+    <title>[VQ] Rev-match lowest match rpm</title>
+    <description>The match target is never taken below this, which keeps the engine above idle on a low-speed upshift. Shipped: 900 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D68" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>204796.875000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x402B" flags="0x3C">
+    <title>[VQ] Rev-match maximum road speed</title>
+    <description>Rev-match does nothing above this road speed (in 4LO, above this divided by the 4LO ratio). Shipped: 160.0 km/h.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D62" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km/h</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>6553.500000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4029" flags="0x3C">
+    <title>[VQ] Rev-match minimum engine speed</title>
+    <description>The engine speed when the shifter reaches neutral must be at or above this, or nothing happens for that shift (it covers trickling along near idle in a high gear). After a skipped shift the gear is unknown until both pedals are up again, so a downshift sequence made with the brake held can be skipped as a whole. Shipped: 1100 rpm.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D64" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>6500.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4027" flags="0x3C">
+    <title>[VQ] Rev-match minimum road speed</title>
+    <description>Rev-match does nothing below this road speed: no gear is recognised, no shift starts, and a shift in progress is ended. Not used in 4LO, where only the engine-speed limits apply. Shipped: 20.0 km/h.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D5E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km/h</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>300.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4028" flags="0x3C">
+    <title>[VQ] Rev-match minimum road speed for a brake-triggered downshift</title>
+    <description>A shift with the brake pressed is a downshift only at or above this road speed. Below it nothing happens for that shift, so braking to a stop and slipping into neutral does not blip the engine. The gas-stab downshift and the upshift use the minimum road speed instead. Not used in 4LO. Shipped: 25.0 km/h.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D60" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km/h</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>300.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4043" flags="0x3C">
+    <title>[VQ] Rev-match upshift fuel-return lead</title>
+    <description>On an upshift the stock fuel cut is made to act from the moment the shifter reaches neutral, with the throttle held at the holding torque for the next gear. Fuel is asked back when the revs, at the rate they are falling, are this long from the target (about the time fuel takes to return), and then stays on until the shift ends. Longer = fuel back earlier: the revs arrive a little high and the spark trim takes that out. Shorter = they dip under the target. Shipped: 164 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13DAE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4024" flags="0x3C">
+    <title>[VQ] Rev-match upshift max hold time</title>
+    <description>Longest an upshift match is held before it gives up. Shipped: 1997 ms.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0x13D5A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4006" flags="0x3C">
+    <title>[VQ] Clutch 'pressed' threshold</title>
+    <description>Level of the clutch-and-brake switch circuit below which a pedal counts as pressed. The cruise clutch and brake switches share this one circuit, so it cannot tell them apart: High-Idle ends on it, and Rev-match uses the separate brake and neutral switches to decide which kind of shift it is. Shipped: 0.49 V.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D00" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>V</units>
+    <decimalpl>2</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>320.307918</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00488759">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4007" flags="0x3C">
+    <title>[VQ] Engine-running minimum rpm</title>
+    <description>Below this engine speed the engine counts as stopped or stalling: High-Idle switches off and Rev-match does not act. Shipped: 400 rpm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D1A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>12750.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*50">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4016" flags="0x3C">
+    <title>[VQ] Fuel hold time after a program asks for torque</title>
+    <description>The stock ECU cuts fuel on the overrun whenever the pedal is up, however much torque is asked for. While a program asks for more than the fuel hold torque threshold (a Rev-match blip, or High-Idle above the cut speed) the patch keeps the fuel on; this is how long that lasts after the last such request. Longer only delays engine braking. Zero = off (the stock fuel cut is left alone). Shipped: 20.5 ms.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13D1B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2611.200000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4017" flags="0x3C">
+    <title>[VQ] Fuel hold torque threshold</title>
+    <description>A program command above this torque counts as 'the engine must make torque' and keeps the fuel on for the fuel hold time. A command at or below it (the program wants engine braking, for example High-Idle above its target) leaves the stock fuel cut alone. Zero = hold fuel whenever a program asks for any positive torque. Shipped: 0.0 Nm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D20" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>-100.000000</rangelow>
+    <rangehigh>375.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4005" flags="0x3C">
+    <title>[VQ] Gas-pedal 'pressed' threshold</title>
+    <description>Accelerator request above which the gas pedal counts as pressed. Pressing past it ends High-Idle, and it is the gas signal Rev-match uses to read a gas-stab downshift. It is the ECU's throttle-angle request after the stock pedal curves, not raw pedal travel. Shipped: 0.11 deg (angle request).</description>
+    <CATEGORYMEM index="0" category="8" />
+    <CATEGORYMEM index="1" category="6" />
+    <EMBEDDEDDATA mmedaddress="0x13CFE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg (angle request)</units>
+    <decimalpl>2</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>7211.554333</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.11004127">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4015" flags="0x3C">
+    <title>[VQ] Anti-stall floor rpm</title>
+    <description>Lowest the anti-stall line can go, whatever the stock idle target reads. Covers the first moments after start-up, before the stock idle logic has run. Works with the anti-stall margin. Shipped: 500 rpm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13D1E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>2000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4014" flags="0x3C">
+    <title>[VQ] Anti-stall margin above the stock idle target</title>
+    <description>Anti-stall rule: a patch program may take torque away only down to the stock ECU's live idle target (so it follows cold fast idle); below that line it may only add to what the stock ECU asked for. This moves the line above or below the stock idle target; zero = exactly on it. The anti-stall floor sets the lowest the line can go. Shipped: 0 rpm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13D1C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>-500.000000</rangelow>
+    <rangehigh>1000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*3.125">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x401A" flags="0x3C">
+    <title>[VQ] CANCEL hold time</title>
+    <description>How long the cruise CANCEL button must be held to arm or disarm Rev-match (once per hold, at any road speed and in either transfer-case range). A short press still cancels cruise or High-Idle at once, as usual. Shipped: 1997 ms.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13D26" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>500.000000</rangelow>
+    <rangehigh>10000.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4019" flags="0x3C">
+    <title>[VQ] Confirmation flash OFF time</title>
+    <description>Gap after each confirmation flash. Shipped: 399 ms.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13D24" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4018" flags="0x3C">
+    <title>[VQ] Confirmation flash ON time</title>
+    <description>How long the check-engine lamp is lit for each confirmation flash when Rev-match is armed or disarmed. Shipped: 399 ms.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13D22" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>671078.400000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*10.24">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404B" flags="0x3C">
+    <title>[VQ] Spark trim gain on rpm error</title>
+    <description>Spark trim: High-Idle and Rev-match ask the stock torque-down spark logic for a share of the best-spark torque - the standing share, plus this gain times how far the revs are below the target, minus the rate gain times how fast they are rising. The stock logic turns that into a retard at the next firing (never past its own limit), far quicker than the throttle can act. Higher = a tighter hold; too high = a fast flutter. Shipped: 0.392 % per rpm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DC0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>% per rpm</units>
+    <decimalpl>3</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>5.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.00784314">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404C" flags="0x3C">
+    <title>[VQ] Spark trim gain on rpm rate</title>
+    <description>Share taken off in proportion to how fast the revs are rising (added back when they fall). It brakes the revs before they reach the target and damps the hold. Its ratio to the error gain sets how far ahead the trim looks. Shipped: 27.5 % per 1000 rpm/s.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DC2" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>% per 1000 rpm/s</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>200.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.08031373">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4052" flags="0x3C">
+    <title>[VQ] Spark trim High-Idle air reserve</title>
+    <description>High-Idle with the spark trim on: added to the throttle command. Kept small so High-Idle runs close to normal spark, with little extra fuel and exhaust heat; the spark then mostly takes torque away when the revs run high. Larger = a smaller dip when a load switches on, hotter exhaust. Set it together with the High-Idle standing share; a mismatch is taken up by the integral. Shipped: 3.0 Nm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13DCA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>40.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4053" flags="0x3C">
+    <title>[VQ] Spark trim High-Idle standing share</title>
+    <description>High-Idle: share of the best-spark torque asked for when the revs sit on the target. A full share means no standing retard, so the spark can only take torque away. Lower = more room to add torque at once, at the cost of more air, fuel and exhaust heat for as long as High-Idle runs. Set it together with the High-Idle air reserve. Shipped: 90 %.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DCC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>40.000000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.39215686">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404F" flags="0x3C">
+    <title>[VQ] Spark trim lowest share</title>
+    <description>The trim never asks for less than this share. In practice the stock retard curve and the stock most-retarded spark limit stop it earlier. Shipped: 5 %.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DC7" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>1.000000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.39215686">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x4050" flags="0x3C">
+    <title>[VQ] Spark trim on</title>
+    <description>1 = spark trim on for High-Idle and the Rev-match hold. 0 = off: the throttle alone holds the revs (no air reserve added; High-Idle uses its pedal-pressed spark margin and the Rev-match blip its spark switch). Shipped: 1.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DC8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>on/off</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>1.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404D" flags="0x3C">
+    <title>[VQ] Spark trim Rev-match air reserve</title>
+    <description>Rev-match with the spark trim on: added to the throttle command in the hold, and the lowest command during a downshift blip (the rise is stopped by spark and fuel cut, not by closing the throttle). At the standing share the engine makes less torque from the same air, so it needs this much more to hold a speed: the lower the standing share, the larger this must be. A mismatch is taken up by the hold's learned correction. Shipped: 18.0 Nm.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x13DC4" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>1</decimalpl>
+    <rangelow>0.000000</rangelow>
+    <rangehigh>40.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x404E" flags="0x3C">
+    <title>[VQ] Spark trim Rev-match standing share</title>
+    <description>Rev-match: share of the best-spark torque asked for when the revs sit on the target. The gap to full torque is what the spark can add at once when the revs sag; the rest, down to the stock retard limit, is what it can take away. Lower = more room to add, more air and fuel burned in the hold (only while the clutch is down). Set it together with the Rev-match air reserve. Shipped: 62 %.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0x13DC6" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>0</decimalpl>
+    <rangelow>40.000000</rangelow>
+    <rangehigh>100.000000</rangehigh>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.39215686">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3100">
+    <title>[VQ] Patch signature (read-only)</title>
+    <description>Shows that VQ_Patch is installed in this image (it spells 'VQP1'). Written by the patch; do not edit.</description>
+    <CATEGORYMEM index="0" category="9" />
+    <EMBEDDEDDATA mmedaddress="0x13D02" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <outputtype>3</outputtype>
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3101">
+    <title>[VQ] Patch version (read-only)</title>
+    <description>Which VQ_Patch build is installed (21 = this build). Rewritten on every patch apply.</description>
+    <CATEGORYMEM index="0" category="9" />
+    <EMBEDDEDDATA mmedaddress="0x13D07" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x3103">
+    <title>[VQ] Settings layout version (read-only)</title>
+    <description>Which arrangement of the VQ_Patch settings this image carries (9 = this build; it must match this XDF, which is made for layout 9). When a patch update finds the same number it keeps your tuned values; when it finds a different one it writes its own defaults, because the settings then sit in different places. Written by the patch; do not edit.</description>
+    <CATEGORYMEM index="0" category="9" />
+    <EMBEDDEDDATA mmedaddress="0x13D06" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <decimalpl>0</decimalpl>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+</XDFFORMAT>

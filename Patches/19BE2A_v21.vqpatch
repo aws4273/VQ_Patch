@@ -1,0 +1,1183 @@
+{
+  "format": "VQ_BinPatch/1",
+  "id": "vq_patch",
+  "name": "VQ_Patch v21 (S1 dispatcher + S2/S7 lamp + S3/S6 demand and its monitor copy + S4 fuel hold + S8 forced cut + S5 pedal-pressed spark + S9 cruise task + S10 spark trim; High-Idle, coolant warning/limiter, Rev-match, cruise shift-resume - all ON)",
+  "version": "21",
+  "description": "VQ_Patch v19 for the 19BE2A (VQ40DE / SH7058). v19: SPARK TRIM - hook S10 (pool word 0x664C8) lets High-Idle and the Rev-match hold ask the stock torque-down spark routine for a share of the best-spark torque (the stock routine works out the retard with its own curve and limit), so the revs are corrected at the next firing while the throttle governor, with lower gains, carries the average; Rev-match has a hold phase in both directions (integral carried from shift to shift); on an upshift the throttle stays at the holding torque through the forced cut and fuel is asked back a lead time before the target. Shared infrastructure: S1 per-tick dispatcher (hook 0x29A4C; v17: after the stock per-tick work it gives the stock idle-speed check's target snapshot 0xFFFF11FC the true idle target while High-Idle governs - High-Idle's own target once the revs have settled on it, the engine speed while they move to it or ease off - so High-Idle no longer sets P0507 and a target set lower than stock is judged too; then it runs cruise shift-resume), S2 + S7 check-engine-lamp flasher (0x551-builder hook 0xD7DC0 and 0x233-builder hook 0xD7DA4 - the gauge cluster lights the lamp from 0x233), S3 torque-demand shim (hook 0x786E4; override + ceiling + anti-stall line that follows the stock idle target; never below the stock closed-throttle torque) with S6, its twin on the stock torque monitor's copy of the demand (task-table word 0x21AF4), so the stock P0605 torque cross-checks see the same number on both paths (v11 changed only the main path -> P0605 + limp when a program engaged), S4 fuel-hold shim (fuel-restore hook 0x4F44C; keeps the stock overrun fuel cut off while a program is adding torque with the pedal released), S8 forced-cut shim (cut state-machine hook 0x4F454; makes the stock overrun cut act at once while Rev-match's revs are above its target by the forced-cut margin), S5 blip-spark shim (task-table word 0x21BDC; lets the stock base-spark task see the pedal as pressed during a Rev-match downshift blip, so it uses the rpm x load spark maps). Programs, ALL ENABLED: High-Idle (cruise RES/SET/CANCEL), high-coolant warning blink + protective rev limiter, Rev-match (armed state kept across key-off in battery-backed RAM with a fingerprint of the flashed image, so every new flash comes up disarmed; hold CANCEL 2 s to arm / disarm at any speed, in any range; v16: downshift fuel release above the target, look-ahead target while slowing, gas-stab look-back, upshift fuel back once the match command lifts off its minimum, forced fuel cut above the target (no stock cut delay) on downshifts and from the neutral edge on upshifts; acts only once the shifter reaches neutral - brake pressed = downshift, a gas stab (about 2 deg of throttle-angle request from zero, or a fast 10 deg stab from part throttle) within 200 ms of the clutch = downshift, else upshift - with a computed blip feed-forward, a cancel after 1 s in neutral and an end on gear lock; 5 % gear window; v17: works in 4LO too - road speed x the 4LO ratio setting (2.625), no minimum road speed there; asks for AT LEAST its match torque, so the driver's pedal always stays live; the fuel hold keys on the match's own torque, never on the pedal's); High-Idle v16: soft exit on brake / clutch / CANCEL and pedal-pressed spark near its target), cruise shift-resume (v17: after a clutch shift either way that cancelled cruise - lever through neutral, no brake, no cruise button, clutch back up in gear within the longest-shift time - it writes one short RES press into the stock cruise-button snapshot 0xFFFF2847, so the stock cruise resumes its remembered speed with every stock check intact). Reverts the v4 idle-lever hook (0x44540 -> stock). v17 removes 4LO Pedal Targets RPM (its code, settings and enable flag are cleared). Installs CAL parameters in real units (19BE2A_VQ_Patch.xdf) and the VQ_Patch header (magic, CAL layout version, patch version, per-program enable flags). The tune's NAME is not part of the patch: the flasher stamps it at write time into its own blank CAL block 0x1FE00, which the patch never touches. Requires a FULL (APP+CAL) flash. Every ECU checksum is recomputed on apply: CAL + APP Sum16, whole-flash integrity XOR/SUM, and the code self-test SUM/XOR at 0x20404/0x20408 (the S5 and S6 hook words lie inside the code that test sums; v10 left it stale -> P0605). CLEAN UPDATE: the code arena and CAL block are rewritten over their largest-ever extent, so nothing of an earlier revision is left in the image; the High-Idle base settings and enable flags are always kept, every other setting is kept only if the image already carries this CAL layout, otherwise reset to this build's default. Output verified against the design requirements by verify/verify_vq.py (independent SH-2 emulation of the final image).",
+  "created": "2026-12-13",
+  "target": {
+    "size": 1048576,
+    "require_app_magic": true
+  },
+  "fix_checksums": true,
+  "segments": [
+    {
+      "addr": 956144,
+      "name": "VQ_Patch code arena (EB15: dispatcher+shims+governor+all four programs)",
+      "owned": true,
+      "data_b64": "L4Yvli+mTyLYRdFGYRJSjWMTMyjQRDMGiQRggWAN0kMwIIkbY4PiQOAAIwJzBEIQi/vQPigB1D7VPmVSVkE1YIsE1T1lUlZCNWCJB9U5ZVIUUdU5ZVIUUuAAJAAYHYSPYAwgCIkBcP+Aj+AAgIKAg4COgIyAjYGM1DCAQNEwYRFhHdIwYiBiLGMTQwlDATMoQxGJAGM74AYzB4sCYSNBCEEAYBOBiNQo4ACAQdEnYRBhHOACMQCJBOAAgECBQaAUAAmEQCAIixCFQWENcQHSIGIhYi0xIokDYBOBQaAFAAngAYBBgEDgAIFB2B3ZGeoDYIIgCIkFYZDiATEgiwFACwAJeAR5AUoQi/LQE0ALAAlPJmr2afZo9tAQQCsACQAA//9sAP//9DAAQAAAAABWUf//bQAAAJesAACXtP//bHD//xH4//8R9f//bKT//zxAAAE9JgABPQoADphgAAINygAOmFQADp/YAA6k7AAOpcDRK4QbYgwiKIsvhBljDCM4iQxgM4Aa4ACAGdAmYAFgDYEb4AGAG4AYAAsACYQeIAiLBOAAgBiBGQALAAmFGWINcgHTHWMxYz3UHGRBZE1lMzVMMlKLAOIAYCOBGeABMjKLAOACgBgACwAJhRtjDeABMwaLBnP/YDOBG2AjgBgACwAJ4AEyAIsI0A1gAWANgRvgAoAbgBgACwAJhBpgDHD/gBogCIu54ACAG4AYAAsACf//bAAAAT0iAAE9MAABPTIAAT0k0zNgMWAN0TMwEIte0jJgIdEyIQGEMmYDhDNnA+EAYGMgeyAIiU/SLGIhJmiJNoUyZAPQK2ABMEeLAGQDYEOBPeACNgCJGIU4ZQ3WJmZgZmxGCNAlYAE2DNAkYAFgDTBniwBmA+EBNWKJCuECMkeLAGQjZUOgBgAJ4QIyR4sAZCOFMmUDhD0gCIsH0BlgATUHiwPQGGAAYAyAP2JDJ3iJDoUzZAPQDmABMEeLAGQDYEOBPjJHiwBiQ2ATywRhA9UGJSFgI4E6YBOBPNALQCsACf//bAAAAFZR//8abP//bDr//0TY//8XJQABPRwAAT0eAAE9IAABPRsAB3w8TyLQFUALAAkvBtMUYDFgDdETMBCLG4U8ZgMmaIkX0RFiEYU9ZANgY8gBiQBiQ2BjyAKJAjQniwBiQ2BjyASJA4U+MgeLAGIDISFgI4E/YPZPJgALAAkAAAAHXPj//2wAAABWUf//HVBPItAMQAsACdELYBFgDdILMCCLC4QYYgMiKIkH0whgMMmf4QEyEIsAyyAjAE8mAAsACQAAAA2gtP//bAAAAFZR//8/ck8i0AxACwAJ0QtgEWAN0gswIIsLhBhiAyIoiQfTCGAwyffhATIQiwDLCCMATyYACwAJAAAADZzO//9sAAAAVlH//z+GTyLQCkALAAlnAyd4iwnRCGARYA3SBzAgiwOEHyAIiQDnAWBzTyYACwAJAAAABQNs//9sAAAAVlHRC2ARYA3SCzAgiw2EHSAIiQrSCWBTgCIlWIsF0gfgAIAggCHkAeYA0AVAKwAJAAD//2wAAABWUf//bHD//yZDAAUGNtERYBFgDdIRMCCLGoQcIAiJFy+GL5ZPItkNYJBoA8nvKQDQDEALAAljA2CDyBCJAmCQyxApAGAzTyZp9mj2AAsACdAEQCsACf//bAAAAFZR//8kqwAE2LRPItM3YDFgDdE2MBCJAaBjAAnVNdE1ZBBkTCRIiwXgAIFQgVGAVKBOAAnTLYU4Yw1DCEMIYjPgATQAi0KFEWINhVBgDTAgiQRgI4FQ4ACBUYBU1idmYGZsRgjQJmABNgzQJWABYA0wZ4sAZgNGCEYI0CJgAWANNgeLAGYDQghCCDYniwBiY4RUIAiLGtYcZyM3aDNziwbWG2cjN2wzd4kBoA0ACYVRYA1wAYFRZwPWFmZhZm03YokCYjOgAgAJ4AGAVNQOJCHQEWAAYAzhATAQiwLQD0ALAAlPJtAOQCsACf//bAAAAFZR//9szP//bCD//xclAAE9HAABPR7//xH8AAACAAAABAAAAT02AAE9DgAOsEQADmYI0QtgEWAN0gswIIsO0grgAIAhYSBhHCEYiQfTCGAwYAwwFosCIxBgE4Ah0AVAKwAJ//9sAAAAVlH//2xw//8ZBgAGUXIvhi+WL6ZoQ2lT10xncWd9NnjQSzYHiwBmA2ALMGeLAGYDhZRhDWJzMhhgc4GU4H8yB4sAYgPggTAniwBiA0IYU5EyOIWEYA3RPjAXiwBgEwIHAhpCIUIhQiFCIUIhQiFCIUIhMyzQODMHiwBjA2ALMDeLAGMDGTFhY4WFYA0gCIkGMQeLAGEDYAswF4sAYQOFgWANAQcKGlKQMqyFg2ANQBhACEAIMgeLAGIDYAswJ4sAYgOFgGANBgcBGkEhQSFBIUEhQSFBIUEhQSGFiDEMYCNAIUAhQCFAIUAhQCFAIUAhQCFAIUAhQCExDIWCYA0DBwAaQCFAIUAhQCFAIUAhQCFAIUAhQCFAIUAhMQiFhjEHiwNhA0YViwAyqIWHMBeLA2EDRhGJADKoGSBgE4GVavZp9mj2AAsACQAA//9sEAAAD/8AAAEAAAB//+AAFQAVAdAEYAFgDYFUYGOBVQALAAkAAP//bBBgQWANNgaJA2BRYA0ACwAJd/90AnUCYUFhHTFmiQVHEIv3YFFgDQALAAlgQ3D+YAFgDTEINghiUWItdf5kUWRNMkjlAEIRiQFiK+UBAmcCGmMTQxhDCEMIQwhDAOcQ4ABAADIyiwEyOHABQwFHEIv3JViJAGALMEwACwAJ0CNgAGAM4QEwEIkC4AAACwAJ0CBgAGAMQAjRH2ERYR0wGDBHiwBkA9AcYAFgDQQHARpBIUEhQSFBIVJR0BhgAWANAgcCGkIhQiFCIUIhQiFCIUIhQiFCIUIhQiFCITEoMWzQEDEHiwBhA9APYABgDCAIiwDgATAXiwBhA9ILYBOAINIL4AGALGATAAsACQAAAAE9yP//FyX//2wQAAE9wAABPcIAAAD/AAE9x///bHD//2wAL4Yvlk8i2EjiAOkA5wDTR2MwYzzRRmERYR3QRmABYA0xBosA4gHRRGERYR3QQ2ABYA0xAosA5wHRQWERYR3QQWAAYAxACEAIMBaLAOIB0D5gAGAMyICJAOkB0TxhEWEd0DtgAWANMBaLAOkB4AIzAIsA6QGEgWYMZYBlXCd4iQfgAjUAiwPUM4RGIAiLAOIBJViLAaBuAAngAjUAiwGg1wAJIiiJAaGXAAkpmIkBoH4ACYWBYQ3gEDMAixE2AIki0CVgAGAMQAgxDNAkYABgDEAIMQeLAGEDYBOBgaATAAngCDMAiw82AIkN0BtgAGAMQAgxCNAaYABgDEAIMBeLAGEDYBOBgdQX1ReFgWYN0BdACwAJsWsACdEVgRLgAYASsa4ACaFaAAn//2wg//88QP//EkAAATz+//8RDgABPPj//2wQAAE9Gv//JKT//zu4AAE9AP//bKgAATz9AAE8+wABPPwAAT06//9sJAAOnUD//2wAYCMgmyAIiQGhLgAJ4BAzAIkBoSkACTYAiwGhJQAJ4AEoANAjYABgDEAIgYHVIeYA0CFACwAJr6wACeACKACFgWENQRjUHSQS4ACBQoBGhYFgDUAJgEfUGtUWhYFmDdAZQAsACbEJAAnRF4ES4AKAEtUQYVJBIUEhQSFBIUEhQSFBIUEhQSFBIUEhQSHQD2ABMQzQD2AAYAziATAgiwLQDWABMQzSDCIRsTAACaDcAAkAATz6//9sJAAOnoz//2yoAAE9OgAOnUD//2wAAAE9SgABPcgAAT3K//9sdCIoiQGgwAAJKZiLBuAQMwCLAzYAiQGvlAAJ1DKFQmENcQFgE4FChEYgCIkBoIQACdItYiBiLEIIQhhhQtArYAFgDTEIMheLAGEj0ClgAGAM4wEwMIsH0CdgAWANcNhAGDAXiwBhA2BCMQeLAGEDJBJBGWATgYFmE9Qf1SDQIEALAAlpA9AaYABgDOEBMBCLBNAcYAGwmQAJaQPUEoVCYQ3QGWABYA0xAoky0g9iIGIsQghCGGFCMSeJC9AOYAFgDXDwQBgwJ4sj1QxQUePAMDOJHmCT0Q2BEuACgBKwqAAJoFQACf//bKj//xclAAE9NAABPcj//2wQAAE9Ov//bCQADp1A//9sdAABPTb//2wA0AhgAWGTMQjgADEHiQGgMwAJQRgkEuABgEbgAIFCY5OgFgAJ//9sOtMPYzFjPUMAMTKLAaAgAAlhQnHM4AAxB4kBoBkACSQSQRnTCGMxMxzRB2AzgRLgAoAS0AZgAGAMgB+gCwAJAAAAAT02//9sOv//bAAAAT0b4AAoANA8YABgDICBTyZp9mj2AAsACWMD0DhgAGAM4QEwEIsL0DZgATMHiwfQNWABMwzQNWABMweLAGMDYDMACwAJYwPSMYQnYQxBCIWBYg3QL2QTNAeLAGQDZSM1B4sAZQM0WDAXiwBhAzAniwBiAzEo0CgEBwQa0CcBBwEaMUxBIUEhQSFBIUEhQSFBIUEh4AAwF4sAYQPQIDEHiwBhAzMcYDMACwAJTyKFgWQN0BxgAWANNAjVG9YbZmBmbNAbQAsACdEaIAiLD9IaYiBiLCIoiQpCCIWBYA0yDNAQYAFgDTAmiQHgAYAc0BNgAGAMgB9PJgALAAn//zxAAAE9yAABPUgAAT3KAAE9Rv//bKgAAAFAAAAAdgAAAEAAAACW//9sEP//bCQAAT3MAA6fJP//bAAAAT04AAE9G9En0yhjMGM80CdgAGAMMwKLAeABgB7VJWJQ0CVgAGAMMwKLAOIB0CNgAGAMMwKJAOIAJSAiKIkw0B9gAGAM4gEwIIsq0h1iIWIt0B0wJ4sAYgOFGGANMgjQGjIHiwBiA2ALMCeLAGID0BdgAWANAgcCGkIhQiFCIUIhQiFCIUIhQiHQEjIHiwBiA9ARMCeLAGIDYCOBE+ABgBMACwAJAAD//2wA//8QlwABPSj//2w4AAE9KQABPSoAAT0rAAE9LAAAAeAAAA//AAE9LgAAf/////7UL4Yvli+mL7Yvxi/WTyLYMtky0TNhEGEc4gPgADEgiwDgAYCA0C9gAGAMIAiJGNEuYBBgDOIBMCCJBuABIQDgAtEqgBmkZgAJ4AAhAOAB0SeAGYSCIAiJAaRUAAmkWgAJ0CNgAGAM6wDIgIkA6wHRIWERYR3QIGABYA3qADAWiwDqAdwebMFszdAdPAeLAGwDhIAgCIkL0BtgAWANDAcMGkwZTAlMCdAWPAeLAGwD3RZt0W3d1BWERGEMcQFgE4BEyA+LBoVAYQ0xyGATgUFgw4FAoB0ACQAA//9sQAABPUz//yg4//9spf//bQD//2wA//8kpP//O7gAAT0A//8RDgAAC7gAAT16//9sEP//bLAqqIsE4ACBh4GLoGYACYWLZw0ruIkB4AEnC4WHZQ0lWIsI0TdhEWEdhYlgDTEGiwHgBCcL0TM1EokAdQFgU4GH0DFgAWANNQaLAaBEAAnRL2ERYR2FhmIN4AE1AIsA0iljI3MCMTaJCDIXiwBiE2AjgYbgAICEoBgACYSEYwzgfzMCiQBzAWAzgITQIWABYA0zBokK0B9gAWANIAiJBWMTMygzAosB4CInC9EYYRFhHdAZYAFgDTEGiQPgBCcLoAoACeAEJwiJBtAUYAFgDTECiwHgAicLYHOBi9EMYRFhHdANYAFgDeIAMQaLBYWJYg3RBDISiQByAWAjgYmgEAAJAAE9dgAA//8AAT1Y//8SQAABPbQAAT2yAAE8/gABParQEmAAYAzmAMgEiQDmASZoiwPgAIGKoAgACYWKYQ3SDDEiiQBxAWATgYqEiGEMYGOAiCZoiQchGIsFhIIgCIsChYvLCIGLoAUACQAA//8kpAAA//+EgmEM4AIxAIsBoRcACdVZhVRhDWLTMhhg04FU4H8yB4sAYgPggTAniwBiA0IYU1EyONBRYAFgDdFQMBeLAGATAgcCGkIhQiFCIUIhQiFCIUIhQiEzLNBKMweLAGMDYAswN4sAYwMVMSqoiQGgGwAJhIggCIkBoBYACbNjAAkgCIkGgIbQP2ABYA2BiKALAAmFiGENIRiJBHH/YBOBiKACAAngAICGhYtnDeAIJwiLAaLuAAkqqIsBotoACeABJwiJDISAIAiLBtAvYAFgDTDGiwGizQAJ5AGgGQAJ4AInCIkC5AGgEwAJhYdhDdAnYAFgDTEGiQqFimEN0CVgAWANMQaLAaK0AAmiwgAJ5AKFi8n3gYvRH2AQYAzhATAQiQGipgAJhIYgCIsBoqEACYSAIAiLBtAYYAFgDTDGiwGilwAJ0BZgAWANPAaLAaKQAAnQE2AAYAxACEAIMNaLAaKHAAnQEGABYA0w1osBooAACaAaAAn//2xgAAE9hAAAAQAAAH//AAE9agABPWAAAT1YAAE9bv//bQAAAT1eAAE9YgABPRoAAT1kYEOAiYSGYQzgATQAiwJx/6ABAAlxAeABMQOJAaJUAAkxAIsPhIAgCIsE0BZgAWANoAMACdAUYAFgDeIBMCCJAaJCAAngBjEHiwGiPQAJYBOAh2QTspQACdEMYRFhHTAWiwGiMQAJ4AKAguAAgYWBjIGOYNOBjdUG4ACAUoBToAkACQAAAAE9sAABPbgAAT1m//9scIWFZQ11AWBTgYWEiWEM4AExAIkE0DJgAWANoAMACdAxYAFgDTUGiwGiDAAJhIAgCIsG0C1gAWANMMaLAaICAAnQKmABYA08BosBofsACSqoiwGh+gAJhIggCIkM4ACBjIWKYQ3QImABYA0xBosBoekACaBDAAmyRwAJYQMhGIkq4wGEh2AMMQCLByu4iSOEhWIM4A0yAosA4wSFjmINMSCJA2ATgY7gAIGMhYxiDXIBYCOBjNAPYABgDCAIiR4ANwAaMgKLGmATgIbQC2ABYA2BiKG6AAngAIGMgY6gDgAJAAE9WgABPVwAAT1eAAE9YgABPW4AAT15AAE9aoSHZAyx9AAJZgPgAICFhIlhDOABMQCLLtJIYiFiLSIoiSmFi8gBiwPgDzIHiwBiA9NDYzFDFYseAycDGkMJQwkvxjw4TBGJAOwAhIdkDLHPAAls9tE7YRFhHWJjMhgyB4sAYCNhYzEIZgPSNzEniwBhI2ATgIXQNWABYA02B4sAZgPQM2ABYA0wZ4sAZgNgY4GPhIlhDOABMQCJAaA+AAmFi2cN4BAnCIkBoDcACdEpYRBhHDHcMWKLBGBzyxCBi6AsAAmFjWUN0SNhEWEdNRw1Z4sAZWNg0zBXiwBlA2BTgY3XHmdxZ303XDdniwBnY+MANnaLB9MYYzFjPdEYYRFhHQMXAxovNmZzsasACWP2MDxnA4WNZg2gKAAJL2axoQAJZwPQD2AAYAzhATAQiwLQDWABNwxm9qAYAAkAAT1y//9ssgABPXQAAAD/AAE9ZgABPWgAAT3JAAE9pAABPaYAAT2oAAE9yAABPcTRRNJF4whgESIBcQJyAkMQi/kicYWLyBCJItFA0j7jA2ARIgFxAnICQxCL+WFjMdhBEYkAYRvSOIUlYA0gCIkBMQaJCNM2YzBjPCM4iRCFjGANMDKLDNIw4ACBIaAIAAmEiWIM4AIyAIsC0ivgAIEhL3bUKdUr0CxACwAJZ/ZjA4SJYgzgATIAiQGgXQAJhYvIEIsR0CVgAGAM4QEwEIsLLzaFj2YNsScACdEhYREwHGP2MDeLAGMD0R5gM4ES4AKAEtEdYRFhHSEYiQSFj2INMhw9JokG0BlgAGAM0RWAH6AFAAnRFmERYR2wiAAJsJQACSAIiQGgeQAJ0hJiIGIs4AEyAIkBoHEACdEKgBygbQAJAAAAAT18//9skAABPboAAT15//9sYAAOnUAAAT3IAAE9xP//bAAAAT1wAAE9GwABPawAAT14hYtiDeAQIgiLJIWPYQ1k0zQYRBWLGtVshFJgDOECMBKJFNVqVVHgwDUDiQplW9BoYAFgDQUHBRpEGDRXiRegBQAJhYVgDeEQMBKLEGAjyxCBi2Nz0V9gM4ES4AKAEtBeYABgDIAfsDQACaAbAAnRWWBzgRLgAoAS4ACAH+ABgB2gEAAJ4ACAhoGIhYvJ94GLoAgACeAAgIaBiOAAgIKBi9BOgYdPJm32bPZr9mr2afZo9gALAAkhGIkJhY9iDTIcPSaLBNFD4AGAHeAAgB8ACwAJTyLQQmAAYAzhATAQiQLgAKAoAAnRP2ER0jqFIjEHiQ2Fj2QNNNjVNNY7ZmBmbNA6QAsACdIwgCOgEwAJ0i6EI2EMIRiJCHEI0DUxA4kEYBOAI4AgoAIACeAAgCPSKeABgCzgAU8mAAsACWBDMAwwnHD+YAFgDQDHABrRKQAXABpAKQALAAlPIucAhIAgCIsE0CVgAWANMMaJHdYj5QFkU7/jAAli0zIIQhGJAGIrNieLAmYjZ1NjA3UB4AY1B4vu0BtgAWANAwcDGtAZBgcGGjY2iwDnAGBzTyYACwAJTyLUFdUV5wbQFUALAAnRETAYTyYACwAJ//9scP//bGAAAT2u//9sAAABPRsAAP//AAE9yP//bDoAAT3GAA6fJAAAAP8AAADSAAE9Xn////8AAT1sAAAD6AABPYwAAT2YAA6eqNFm0GdgAGAMyQRiA4QRYwxgI4AR1WNlUGVc1mNmYGZs12JncGd8hBBkDCRIix8jOIsBoLEACSIoiQGgrQAJ0FxgAGAMyAOJAaCmAAlgU8iAiQGgoQAJ4CA2AIkBoJwACeABgBDgAIASgRKglQAJ4AE0AIkBoEkACSIoiQPgAIAQoIoACYUSYA1wAYESYwPQSWABYA0zBosC4wSgeQAJYFPIgIkBoGcACWBzyCCLAaBiAAngIDYAiQGgYAAJ0D5gAiAIiwGgYAAJ0DxgAGAMyICLAaBZAAlgU8gEiQHgAYAS0DdgAGAMyBCJAmBzyECLAaBSAAmEEiAIiwGgQgAJ4AKAEOAAgBOgCAAJIiiJBYQXcAGAF+MBoDsACdApYABgDMgQiwGgMwAJYHPIIIsBoC4ACWBzyECLAaApAAlgU8iEiQGgJAAJ4CA2AIkBoB8ACYQTYAxwAYAT4wowNosC4wegFgAJ1BfgECQAgEGAQoBDgESgEQAJ4wKgCgAJ4wOgBwAJ4wWgBAAJ4wagAQAJ4whgM4AW4ACAEAALAAn//2zS//9GMv//JKT//zxA//8oTv//RjEAAT22//864P//Rjf//yhP//8oR/////////////////////////////////////////////////////////////////////8="
+    },
+    {
+      "addr": 81154,
+      "name": "VQ_Patch header: magic",
+      "owned": true,
+      "data_b64": "VlFQMQ=="
+    },
+    {
+      "addr": 81158,
+      "name": "VQ_Patch header: CAL layout version",
+      "owned": true,
+      "data_b64": "CQ=="
+    },
+    {
+      "addr": 81159,
+      "name": "VQ_Patch header: patch version",
+      "owned": true,
+      "data_b64": "FQ=="
+    },
+    {
+      "addr": 81160,
+      "name": "VQ_Patch header: reserved (was tune version; the name is stamped by the flasher)",
+      "owned": true,
+      "data_b64": "AAA="
+    },
+    {
+      "addr": 81162,
+      "name": "VQ_Patch program enable flags 0..2 (1 byte/program)",
+      "preserve": true,
+      "data_b64": "AQEB"
+    },
+    {
+      "addr": 81165,
+      "name": "VQ_Patch program enable flag 3: retired (always 0)",
+      "owned": true,
+      "data_b64": "AA=="
+    },
+    {
+      "addr": 81166,
+      "name": "VQ_Patch program enable flags 4..15 (1 byte/program)",
+      "preserve": true,
+      "data_b64": "AQAAAAAAAAAAAAAA"
+    },
+    {
+      "addr": 81144,
+      "name": "CAL param: hi_speed_limit",
+      "preserve": true,
+      "data_b64": "ADI="
+    },
+    {
+      "addr": 81146,
+      "name": "CAL param: hi_rpm_default",
+      "preserve": true,
+      "data_b64": "UA=="
+    },
+    {
+      "addr": 81147,
+      "name": "CAL param: hi_rpm_max",
+      "preserve": true,
+      "data_b64": "iA=="
+    },
+    {
+      "addr": 81148,
+      "name": "CAL param: hi_rpm_min",
+      "preserve": true,
+      "data_b64": "QA=="
+    },
+    {
+      "addr": 81149,
+      "name": "CAL param: hi_step",
+      "preserve": true,
+      "data_b64": "CA=="
+    },
+    {
+      "addr": 81150,
+      "name": "CAL param: gas_thresh",
+      "preserve": true,
+      "data_b64": "AAE="
+    },
+    {
+      "addr": 81152,
+      "name": "CAL param: clutch_thresh",
+      "preserve": true,
+      "data_b64": "AGQ="
+    },
+    {
+      "addr": 81178,
+      "name": "CAL param: rpm_run_min",
+      "preserve": true,
+      "data_b64": "CA=="
+    },
+    {
+      "addr": 81210,
+      "name": "CAL param: gov1_Kp",
+      "preserve": true,
+      "data_b64": "AeA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81212,
+      "name": "CAL param: gov1_Ki",
+      "preserve": true,
+      "data_b64": "ADw=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81214,
+      "name": "CAL param: gov1_Kd",
+      "preserve": true,
+      "data_b64": "AfQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81216,
+      "name": "CAL param: gov1_Imax",
+      "preserve": true,
+      "data_b64": "Alg=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81218,
+      "name": "CAL param: gov1_alpha",
+      "preserve": true,
+      "data_b64": "AEA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81220,
+      "name": "CAL param: gov1_ierr",
+      "preserve": true,
+      "data_b64": "ABA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81222,
+      "name": "CAL param: gov1_out_max",
+      "preserve": true,
+      "data_b64": "BLA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81224,
+      "name": "CAL param: gov1_out_min",
+      "preserve": true,
+      "data_b64": "/zg=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81226,
+      "name": "CAL param: gov1_ff",
+      "preserve": true,
+      "data_b64": "AGQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81204,
+      "name": "CAL param: hi_exit_rate",
+      "preserve": true,
+      "data_b64": "BOo=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81206,
+      "name": "CAL param: hi_exit_tmax",
+      "preserve": true,
+      "data_b64": "AYc=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81208,
+      "name": "CAL param: hi_spark_margin",
+      "preserve": true,
+      "data_b64": "DA==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81180,
+      "name": "CAL param: guard_margin",
+      "preserve": true,
+      "data_b64": "AAA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81182,
+      "name": "CAL param: guard_floor",
+      "preserve": true,
+      "data_b64": "AKA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81179,
+      "name": "CAL param: fuel_hold",
+      "preserve": true,
+      "data_b64": "Ag==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81184,
+      "name": "CAL param: fuel_hold_torque",
+      "preserve": true,
+      "data_b64": "AAA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81186,
+      "name": "CAL param: blink_on",
+      "preserve": true,
+      "data_b64": "ACc=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81188,
+      "name": "CAL param: blink_off",
+      "preserve": true,
+      "data_b64": "ACc=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81190,
+      "name": "CAL param: cancel_hold",
+      "preserve": true,
+      "data_b64": "AMM=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81192,
+      "name": "CAL param: ect_blink_temp",
+      "preserve": true,
+      "data_b64": "ng==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81193,
+      "name": "CAL param: ect_limp_on",
+      "preserve": true,
+      "data_b64": "og==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81194,
+      "name": "CAL param: ect_limp_off",
+      "preserve": true,
+      "data_b64": "oA==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81195,
+      "name": "CAL param: ect_limp_enable",
+      "preserve": true,
+      "data_b64": "AQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81196,
+      "name": "CAL param: ect_limp_rpm",
+      "preserve": true,
+      "data_b64": "AsA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81198,
+      "name": "CAL param: ect_limp_gain",
+      "preserve": true,
+      "data_b64": "BkA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81200,
+      "name": "CAL param: ect_blink_on",
+      "preserve": true,
+      "data_b64": "ADE=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81202,
+      "name": "CAL param: ect_blink_off",
+      "preserve": true,
+      "data_b64": "ADE=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81228,
+      "name": "CAL param: rm_gear[0]",
+      "preserve": true,
+      "data_b64": "BF8=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81230,
+      "name": "CAL param: rm_gear[1]",
+      "preserve": true,
+      "data_b64": "Aos=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81232,
+      "name": "CAL param: rm_gear[2]",
+      "preserve": true,
+      "data_b64": "AcI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81234,
+      "name": "CAL param: rm_gear[3]",
+      "preserve": true,
+      "data_b64": "AUs=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81236,
+      "name": "CAL param: rm_gear[4]",
+      "preserve": true,
+      "data_b64": "AQI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81238,
+      "name": "CAL param: rm_gear[5]",
+      "preserve": true,
+      "data_b64": "AMY=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81240,
+      "name": "CAL param: rm_c2g",
+      "preserve": true,
+      "data_b64": "ABQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81242,
+      "name": "CAL param: rm_up_hold",
+      "preserve": true,
+      "data_b64": "AMM=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81244,
+      "name": "CAL param: rm_dn_hold",
+      "preserve": true,
+      "data_b64": "AMM=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81262,
+      "name": "CAL param: rm_neutral_cancel",
+      "preserve": true,
+      "data_b64": "AGI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81246,
+      "name": "CAL param: rm_speed_min",
+      "preserve": true,
+      "data_b64": "AMg=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81248,
+      "name": "CAL param: rm_brake_speed_min",
+      "preserve": true,
+      "data_b64": "APo=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81252,
+      "name": "CAL param: rm_start_rpm_min",
+      "preserve": true,
+      "data_b64": "AWA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81258,
+      "name": "CAL param: rm_gear_deadband",
+      "preserve": true,
+      "data_b64": "AGI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81250,
+      "name": "CAL param: rm_speed_max",
+      "preserve": true,
+      "data_b64": "BkA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81272,
+      "name": "CAL param: rm_blip_spark",
+      "preserve": true,
+      "data_b64": "AQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81264,
+      "name": "CAL param: rm_fuel_release",
+      "preserve": true,
+      "data_b64": "ABA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81266,
+      "name": "CAL param: rm_lead",
+      "preserve": true,
+      "data_b64": "ABk=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81268,
+      "name": "CAL param: rm_lead_cap",
+      "preserve": true,
+      "data_b64": "AFA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81270,
+      "name": "CAL param: rm_stab_lookback",
+      "preserve": true,
+      "data_b64": "AAE=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81254,
+      "name": "CAL param: rm_rpm_max",
+      "preserve": true,
+      "data_b64": "B4A=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81256,
+      "name": "CAL param: rm_rpm_min",
+      "preserve": true,
+      "data_b64": "ASA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81260,
+      "name": "CAL param: rm_gear_window",
+      "preserve": true,
+      "data_b64": "ADI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81274,
+      "name": "CAL param: rm_lo_ratio",
+      "preserve": true,
+      "data_b64": "KgA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81273,
+      "name": "CAL param: rm_lock",
+      "preserve": true,
+      "data_b64": "GQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81276,
+      "name": "CAL param: gov3_Kp",
+      "preserve": true,
+      "data_b64": "C7g=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81278,
+      "name": "CAL param: gov3_Ki",
+      "preserve": true,
+      "data_b64": "AA8=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81280,
+      "name": "CAL param: gov3_Kd",
+      "preserve": true,
+      "data_b64": "CcQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81282,
+      "name": "CAL param: gov3_Imax",
+      "preserve": true,
+      "data_b64": "AGQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81284,
+      "name": "CAL param: gov3_alpha",
+      "preserve": true,
+      "data_b64": "AEA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81286,
+      "name": "CAL param: gov3_ierr",
+      "preserve": true,
+      "data_b64": "ABA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81288,
+      "name": "CAL param: gov3_out_max",
+      "preserve": true,
+      "data_b64": "B9A=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81290,
+      "name": "CAL param: gov3_out_min",
+      "preserve": true,
+      "data_b64": "/tQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81304,
+      "name": "CAL param: rm_hold[0]",
+      "preserve": true,
+      "data_b64": "BEI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81306,
+      "name": "CAL param: rm_hold[1]",
+      "preserve": true,
+      "data_b64": "A/o=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81308,
+      "name": "CAL param: rm_hold[2]",
+      "preserve": true,
+      "data_b64": "A9w=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81310,
+      "name": "CAL param: rm_hold[3]",
+      "preserve": true,
+      "data_b64": "A6c=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81312,
+      "name": "CAL param: rm_hold[4]",
+      "preserve": true,
+      "data_b64": "A5A=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81314,
+      "name": "CAL param: rm_hold[5]",
+      "preserve": true,
+      "data_b64": "A/w=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81292,
+      "name": "CAL param: rm_hold.axis[0]",
+      "preserve": true,
+      "data_b64": "AUA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81294,
+      "name": "CAL param: rm_hold.axis[1]",
+      "preserve": true,
+      "data_b64": "AeA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81296,
+      "name": "CAL param: rm_hold.axis[2]",
+      "preserve": true,
+      "data_b64": "AoA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81298,
+      "name": "CAL param: rm_hold.axis[3]",
+      "preserve": true,
+      "data_b64": "AyA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81300,
+      "name": "CAL param: rm_hold.axis[4]",
+      "preserve": true,
+      "data_b64": "A8A=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81302,
+      "name": "CAL param: rm_hold.axis[5]",
+      "preserve": true,
+      "data_b64": "BGA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81316,
+      "name": "CAL param: rm_ref_ramp",
+      "preserve": true,
+      "data_b64": "AAg=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81318,
+      "name": "CAL param: rm_ref_lead",
+      "preserve": true,
+      "data_b64": "AEA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81320,
+      "name": "CAL param: rm_inertia",
+      "preserve": true,
+      "data_b64": "AJk=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81322,
+      "name": "CAL param: rm_stab_level",
+      "preserve": true,
+      "data_b64": "ABI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81324,
+      "name": "CAL param: rm_cut_down",
+      "preserve": true,
+      "data_b64": "ABg=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81326,
+      "name": "CAL param: rm_up_lead",
+      "preserve": true,
+      "data_b64": "ABA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81328,
+      "name": "CAL param: rm_into_1st",
+      "preserve": true,
+      "data_b64": "AAA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81336,
+      "name": "CAL param: rm_into_1st_lo",
+      "preserve": true,
+      "data_b64": "AAE=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81338,
+      "name": "CAL param: rm_hold_Kp",
+      "preserve": true,
+      "data_b64": "AeA=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81340,
+      "name": "CAL param: rm_hold_Ki",
+      "preserve": true,
+      "data_b64": "ADw=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81342,
+      "name": "CAL param: rm_hold_Kd",
+      "preserve": true,
+      "data_b64": "ASw=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81330,
+      "name": "CAL param: rm_fstab_rise",
+      "preserve": true,
+      "data_b64": "AFs=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81332,
+      "name": "CAL param: rm_fstab_time",
+      "preserve": true,
+      "data_b64": "AAo=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81344,
+      "name": "CAL param: spk_gain",
+      "preserve": true,
+      "data_b64": "ADI=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81346,
+      "name": "CAL param: spk_rate_gain",
+      "preserve": true,
+      "data_b64": "AVY=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81348,
+      "name": "CAL param: spk_reserve",
+      "preserve": true,
+      "data_b64": "ALQ=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81350,
+      "name": "CAL param: spk_share",
+      "preserve": true,
+      "data_b64": "nQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81351,
+      "name": "CAL param: spk_share_min",
+      "preserve": true,
+      "data_b64": "DQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81352,
+      "name": "CAL param: spk_enable",
+      "preserve": true,
+      "data_b64": "AQ==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81353,
+      "name": "CAL param: rm_handover",
+      "preserve": true,
+      "data_b64": "EA==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81354,
+      "name": "CAL param: spk_hi_reserve",
+      "preserve": true,
+      "data_b64": "AB4=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81356,
+      "name": "CAL param: spk_hi_share",
+      "preserve": true,
+      "data_b64": "5g==",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CRU="
+      }
+    },
+    {
+      "addr": 81334,
+      "name": "CAL param: sr_pause_max",
+      "preserve": true,
+      "data_b64": "AYc=",
+      "preserve_if": {
+        "addr": 81158,
+        "data_b64": "CQ=="
+      }
+    },
+    {
+      "addr": 81209,
+      "name": "blank (unused by this revision): 0x13D39..0x13D39",
+      "owned": true,
+      "data_b64": "/w=="
+    },
+    {
+      "addr": 81357,
+      "name": "blank (unused by this revision): 0x13DCD..0x13E8F",
+      "owned": true,
+      "data_b64": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"
+    },
+    {
+      "addr": 170572,
+      "name": "S1 App_PerTick_Pre pool -> dispatcher (EB9)",
+      "data_b64": "AA6W8A==",
+      "expect_b64": "AAINyg==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 493284,
+      "name": "S3 Torque_Core pool -> tq_shim (EB11)",
+      "data_b64": "AA6ZJA==",
+      "expect_b64": "AAd8PA==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 884160,
+      "name": "S2 CANTX_551_Build pool -> cel_shim (EB14)",
+      "data_b64": "AA6aiA==",
+      "expect_b64": "AA2gtA==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 324684,
+      "name": "S4 FuelRestore pool -> fuel_shim (EB10)",
+      "data_b64": "AA6bEA==",
+      "expect_b64": "AAUDbA==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 324692,
+      "name": "S8 Dfco_StateMachine pool -> cut_shim (EB10)",
+      "data_b64": "AA6bSA==",
+      "expect_b64": "AAUGNg==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 138204,
+      "name": "S5 base-spark task (task table slot 75) -> spark_shim (EB9)",
+      "data_b64": "AA6bjA==",
+      "expect_b64": "AATYtA==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 137972,
+      "name": "S6 mirror-demand task (task table slot 17) -> tq_mirror_shim (EB9)",
+      "data_b64": "AA6aIA==",
+      "expect_b64": "AAdc+A==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 138328,
+      "name": "S9 cruise task (task table slot 106) -> task106_shim (EB9)",
+      "data_b64": "AA6b5A==",
+      "expect_b64": "AA5mCA==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 884132,
+      "name": "S7 CANTX_233_Build pool -> mil233_shim (EB14)",
+      "data_b64": "AA6azA==",
+      "expect_b64": "AA2czg==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 419016,
+      "name": "S10 Ign_TorqueDownRetard pool -> sparkr_shim (EB11)",
+      "data_b64": "AA6c/A==",
+      "expect_b64": "AAZRcg==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    },
+    {
+      "addr": 279872,
+      "name": "REVERT v4 High-Idle hook -> stock (EB10)",
+      "data_b64": "AAQsig==",
+      "expect_b64": "AAQsig==",
+      "accept_range": [
+        917504,
+        1048575
+      ]
+    }
+  ]
+}

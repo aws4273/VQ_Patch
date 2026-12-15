@@ -1,0 +1,12 @@
+# Copyrighted / vehicle-specific — never commit ECU firmware images
+*.bin
+*.bin.SUPERSEDED
+
+# Patched images produced locally from your own backup
+*_Patched.bin
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+*.pyc
+__pycache__/
