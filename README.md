@@ -1,12 +1,14 @@
 # VQ_Patch
 
-Custom-feature patches for **Nissan VQ40DE engine ECUs (Renesas SH7058)**. VQ_Patch adds
+Custom-feature patches for **Nissan VQ40DE engine ECUs**. VQ_Patch adds
 new engine-control programs on top of the stock firmware; you apply the patch for your
-ECU's calibration to your own image and adjust its settings in TunerPro.
+ECU's calibration to your own image using **[VQ_Flasher](https://github.com/aws4273/VQ_Flasher)** and adjust its settings in TunerPro, using the Patch XDF found here for your ECU.
 
 This repository is organized **per calibration** — a TunerPro definition and one or more
 patch files for each supported ECU. It holds the **patch files** and **definitions** only;
 the build pipeline that produces them is not included.
+
+No warranty and no guaranteed response — this is a hobby project shared as is.
 
 > **Initial availability:** patches are currently provided for **manual-transmission
 > vehicles only**. Support for additional calibrations and vehicles will be added over time.
@@ -29,24 +31,8 @@ the build pipeline that produces them is not included.
 > Donations support development only; they do **not** grant any commercial rights or license (see
 > [LICENSE](LICENSE)).
 
-## How you can help
+> No warranty and no guaranteed response — this is a hobby project shared as is.
 
-I can build definitions for you from a **full `.bin` read**. The best way to help is to send one
-from an ECU that doesn't have a definition yet. To get your ECU added:
-
-1. In **[VQ_Flasher](https://github.com/aws4273/VQ_Flasher)**, run **ECU Info** on the **ECU**
-   page, then do a **full 1 MB read** — it saves a backup `.bin` automatically.
-2. Click **Save…** under the Output panel to save that session's log to a file.
-3. **Zip both files** — the backup `.bin` and the saved log — and email them to
-   **aws427301@gmail.com**.
-
-Only send a read of **your own** vehicle, and don't post it publicly — a stock `.bin` contains
-your **VIN**, which is why it goes by email rather than an Issue.
-
-For questions or problems, open an [Issue](../../issues) and include your **Cal ID** — but please
-don't attach `.bin` files there.
-
-No warranty and no guaranteed response — this is a hobby project shared as is.
 
 ## What it adds
 
@@ -55,17 +41,15 @@ are tunable from the matching definition.
 
 | Program | What it does |
 |---|---|
-| **High idle** | A settable elevated idle target (for accessories, warm-up, winching, etc.), with anti-stall and an over-temperature idle limiter. |
-| **Rev-match** | On a manual-transmission downshift, blips the throttle to match engine speed to the next gear; holds torque through upshifts. Works in 4LO. *(manual transmission)* |
-| **Cruise shift-resume** | After a clutch shift cancels cruise control, automatically resumes the set speed. *(manual transmission)* |
+| **High idle** | A settable elevated idle target (for accessories, warm-up, winching, etc.). |
+| **Rev-match** | Calculates a downshift or upshift, then targets the correct RPM for the next gear and tracks it as vehicle speed changes. Works in 4LO. *(manual transmission)* |
+| **Cruise shift-resume** | After a clutch shift cancels cruise control, automatically resumes the set speed. |
 | **Coolant warning + rev limiter** | An over-temperature warning and a configurable rev limiter. |
 
-Settings live in **`Shared settings`** and a **`Nerd Settings`** group for the finer
-parameters. Rev-match ships **disarmed** on every freshly written image — hold the
-CANCEL input to arm or disarm it.
 
-For a plain-language guide to how each program works, see
-[VQ_Patch_explained.md](VQ_Patch_explained.md).
+## How to use it
+See [VQ_Patch_explained.md](VQ_Patch_explained.md)
+
 
 ## Supported ECUs
 
