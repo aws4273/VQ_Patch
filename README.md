@@ -55,7 +55,8 @@ See [VQ_Patch_explained.md](VQ_Patch_explained.md)
 
 | Calibration | Patch | Definition | Programs |
 |---|---|---|---|
-| **19BE2A** (VQ40DE, manual) | `Patches/19BE2A_v21.vqpatch` (v21, CAL layout 9) | `Definitions/19BE2A_VQ_Patch.xdf` (XDF 4.7) | High idle, Rev-match, Cruise shift-resume, Coolant warning + rev limiter |
+| **19BE2A** (VQ40DE, manual) | `Patches/19BE2A_v26.vqpatch` (v26, CAL layout 15) | `Definitions/19BE2A_VQ_Patch_v26.xdf` (XDF 6.2) | High idle, Rev-match, Cruise shift-resume, Coolant warning + rev limiter |
+| **1ZL70B** (VQ40DE, manual) | `Patches/1ZL70B_v26.vqpatch` (v26, CAL layout 15) | `Definitions/1ZL70B_VQ_Patch_v26.xdf` (XDF 6.2) | High idle, Rev-match, Cruise shift-resume, Coolant warning + rev limiter |
 
 More calibrations will be added here as they are built and proven.
 
@@ -66,12 +67,13 @@ backup and the companion tools (see [Related projects](#related-projects)).
 
 1. **Back up your ECU** with VQ_Flasher (full 1 MB read) and keep the stock file safe.
 2. **Apply the patch** on VQ_Flasher's **Patch** page: pick your backup as the base and the
-   `.vqpatch` for your calibration (e.g. `Patches/19BE2A_v21.vqpatch`) as the patch. It
+   `.vqpatch` for your calibration (e.g. `Patches/19BE2A_v26.vqpatch`) as the patch. It
    writes a new file, `<name>_Patched.bin`, next to the base — your base is never changed.
 3. **(Optional) Adjust settings** by opening the patched `.bin` in TunerPro with the matching
-   definition (e.g. `Definitions/19BE2A_VQ_Patch.xdf`). In TunerPro: **File → Open Bin**, then
-   **XDF → Load Definition File**. Change values, save. Use **this repo's `_VQ_Patch.xdf`**, *not*
-   the stock definition from VQ_Definitions — they are different files for different jobs.
+   definition (e.g. `Definitions/19BE2A_VQ_Patch_v26.xdf`). In TunerPro: **File → Open Bin**, then
+   **XDF → Load Definition File**. Change values, save. Use **this repo's VQ_Patch XDF** (the
+   `…_VQ_Patch_v26.xdf` here), *not* the stock definition from VQ_Definitions — they are different
+   files for different jobs.
 4. **Write it** to the ECU with VQ_Flasher. VQ_Patch changes program code, so it must be
    written with **Write full**, not a calibration-only write.
 
